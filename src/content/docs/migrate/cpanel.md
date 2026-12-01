@@ -4,8 +4,8 @@ description: Move the static files from a public_html folder to SitePage, rewrit
 kind: how-to
 ---
 
-A site on a cPanel host lives in `public_html`. SitePage takes the static files from that folder. It does not
-accept `.htaccess` files or PHP.
+This guide is for a site that lives with another web host today, in a cPanel account where the files sit in
+`public_html`. SitePage takes the static files from that folder. It does not accept `.htaccess` files or PHP.
 
 ## Before you start
 
@@ -16,7 +16,7 @@ accept `.htaccess` files or PHP.
 
 ## What changes
 
-| On the cPanel host | On SitePage |
+| On your old cPanel host | On SitePage |
 |---|---|
 | Files in `public_html` | Files in your publish folder (`publish` in `kgp.toml`) |
 | `.htaccess` redirects | Lines in `_redirects` (see [Redirects and headers](/redirects-and-headers/)) |
