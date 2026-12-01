@@ -1,0 +1,15 @@
+---
+// The KGP shield, then "SitePage" as live text and "docs" muted (DESIGN.md). No SitePage wordmark exists yet.
+// Under 560 px only the shield shows; the words stay for screen readers (the shield alone in tight spaces).
+import shield from "../assets/kgp-mark-color.svg";
+
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="kgp-site-title">
+  <img src={shield.src} width="28" height="32" alt="" />
+  <span class="words">
+    <span class="name">SitePage</span>
+    <span class="maker">docs</span>
+  </span>
+</a>

@@ -1,0 +1,10 @@
+---
+// The page's kind (charter C11, D16) as a small label above the default title.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+
+const LABELS = { start: "Start here", "how-to": "How-to guide", reference: "Reference", explanation: "Explanation" };
+const kind = Astro.locals.starlightRoute.entry.data.kind;
+---
+
+{kind && <span class="kind-label">{LABELS[kind]}</span>}
+<Default />

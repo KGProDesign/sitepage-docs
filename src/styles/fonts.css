@@ -1,0 +1,9 @@
+/* Sora, self-hosted (DESIGN.md). Imported from src/ so Vite hashes it under /_astro/ and it gets a fresh URL when
+   it changes (files under /assets/ get a one-year cache). Licence: /OFL.txt (SIL Open Font License 1.1). */
+@font-face {
+  font-family: "Sora";
+  src: url("../assets/fonts/sora-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}

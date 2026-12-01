@@ -1,0 +1,19 @@
+---
+// Starlight's footer, then the maker line (DESIGN.md). No email address or phone number.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import shield from "../assets/kgp-mark-color.svg";
+---
+
+<Default />
+<div class="kgp-footer">
+  <p class="family">
+    <img src={shield.src} width="21" height="24" alt="" />
+    <a href="https://kgprodesign.com">SitePage by KG ProDesign</a>
+  </p>
+  <ul>
+    <li><a href="https://churchai.sitepage.app/">Church AI tools by KG ProDesign</a></li>
+    <li><a href="https://studytheword.app/">StudyTheWord.app by KG ProDesign</a></li>
+    <li><a href="https://github.com/KGProDesign">GitHub</a></li>
+  </ul>
+  <p class="legal">Open tooling under the MIT license. The hosting is a service run by KG ProDesign LLC.</p>
+</div>

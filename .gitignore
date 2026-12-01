@@ -1,0 +1,6 @@
+.astro/
+dist/
+node_modules/
+eval/results/
+# vendor/ is generated but committed (scripts/vendor-tools.mjs); the root ignore file excludes vendor/ folders.
+!/vendor/

@@ -1,0 +1,18 @@
+# SitePage deploy config: the docs hub at https://docs.sitepage.app (PRP-LAUNCH-03 D9, D13). Deployed with
+# kgp-site by a customer account, like any other site. Indexable by design: no robots header and no noindex.
+site = "docs"
+spa = false                # static pages; unknown paths get Starlight's 404.html
+
+[build]
+command = "pnpm run build:checked"   # astro build, postbuild (twins, llms.txt), then the checks. Needs Node 24.
+publish = "dist"
+
+# Customer header allowlist only: no HSTS, no robots header and no content type header (D9).
+# CSP (D13): Starlight inlines its theme script and styles ('unsafe-inline'), and Pagefind search loads
+# WebAssembly ('wasm-unsafe-eval'). Fonts, images and scripts come from this site only. No forms.
+[headers]
+"X-Frame-Options" = "DENY"
+"X-Content-Type-Options" = "nosniff"
+"Referrer-Policy" = "strict-origin-when-cross-origin"
+"Permissions-Policy" = "geolocation=(), microphone=(), camera=()"
+"Content-Security-Policy" = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"

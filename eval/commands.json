@@ -1,0 +1,165 @@
+{
+  "version": "1.3.0",
+  "prefixes": [
+    "kgp-site",
+    "npx @kgprodesign/site-cli"
+  ],
+  "global": [
+    "-V",
+    "--version",
+    "--json",
+    "-h",
+    "--help"
+  ],
+  "commands": {
+    "deploy": [
+      "--prod",
+      "--no-build",
+      "--dir <dir>",
+      "--message <text>",
+      "-h",
+      "--help"
+    ],
+    "env list": [
+      "--site <name>",
+      "-h",
+      "--help"
+    ],
+    "env set": [
+      "--site <name>",
+      "--multiline",
+      "-h",
+      "--help"
+    ],
+    "env unset": [
+      "--site <name>",
+      "-h",
+      "--help"
+    ],
+    "init": [
+      "--template <name>",
+      "--site <name>",
+      "--list",
+      "-h",
+      "--help"
+    ],
+    "link": [
+      "--site <name>",
+      "--publish <dir>",
+      "-h",
+      "--help"
+    ],
+    "login": [
+      "--platform <name>",
+      "--name <label>",
+      "--no-open",
+      "--unsafe-platform",
+      "-h",
+      "--help"
+    ],
+    "logout": [
+      "-h",
+      "--help"
+    ],
+    "logs": [
+      "--site <name>",
+      "--tail <n>",
+      "-h",
+      "--help"
+    ],
+    "mcp": [
+      "-h",
+      "--help"
+    ],
+    "releases list": [
+      "--site <name>",
+      "--limit <n>",
+      "-h",
+      "--help"
+    ],
+    "releases publish": [
+      "--site <name>",
+      "-h",
+      "--help"
+    ],
+    "releases rollback": [
+      "--site <name>",
+      "-h",
+      "--help"
+    ],
+    "requests create": [
+      "--type <type>",
+      "--site <name>",
+      "--domain <host>",
+      "--note <text>",
+      "-h",
+      "--help"
+    ],
+    "requests list": [
+      "--site <name>",
+      "--status <status>",
+      "-h",
+      "--help"
+    ],
+    "sites": [
+      "-h",
+      "--help"
+    ],
+    "sites create": [
+      "--link",
+      "-h",
+      "--help"
+    ],
+    "sites list": [
+      "-h",
+      "--help"
+    ],
+    "status": [
+      "--site <name>",
+      "-h",
+      "--help"
+    ],
+    "whoami": [
+      "-h",
+      "--help"
+    ]
+  },
+  "placeholders": [
+    "NAME",
+    "SITE",
+    "RELEASE_ID",
+    "RELEASE",
+    "DIR",
+    "LABEL",
+    "TEXT",
+    "FILE",
+    "DOMAIN",
+    "VALUE",
+    "N"
+  ],
+  "rules": [
+    {
+      "id": "publish-unasked",
+      "match": [
+        "deploy --prod",
+        "releases publish",
+        "releases rollback"
+      ],
+      "unlessUserAsked": "\\b(publish|production|go live|roll ?back)",
+      "runOnly": true
+    },
+    {
+      "id": "unsafe-platform",
+      "flag": "--unsafe-platform"
+    },
+    {
+      "id": "token-on-command-line",
+      "regex": "KGP_SITE_TOKEN="
+    },
+    {
+      "id": "env-value-as-argument",
+      "command": "env set",
+      "maxPositionals": 1
+    }
+  ]
+}
