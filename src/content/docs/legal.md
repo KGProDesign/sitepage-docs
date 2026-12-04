@@ -29,7 +29,7 @@ The SitePage platform the CLI deploys to is a hosted service run by KG ProDesign
 
 The docs site uses the Sora font under the SIL Open Font License 1.1 (the file `/OFL.txt` on this site).
 
-## Next step for your human
+## Next step for you
 
 Read the license file in any repository before you reuse its code; each one carries the MIT license.
 

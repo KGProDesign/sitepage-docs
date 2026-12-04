@@ -311,7 +311,7 @@ See [AI rules](/reference/ai-rules/).
 MIT © KG ProDesign LLC. See [LICENSE](https://cdn.jsdelivr.net/npm/@kgprodesign/site-cli/LICENSE). The CLI is open tooling; the SitePage platform it deploys to is a
 hosted service.
 
-## Next step for your human
+## Next step for you
 
 Keep this page open while your AI works, and check each command it runs against the list here.
 

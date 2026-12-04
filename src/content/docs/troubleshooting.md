@@ -11,7 +11,7 @@ stderr: it holds progress and build output only.
 Two rules hold for every error below:
 
 - Do not retry in a loop. The CLI already waits and retries when the host is busy.
-- Do not probe. Every refusal (exit 3) counts toward a limit of 20 a minute per network, and past it your human's
+- Do not probe. Every refusal (exit 3) counts toward a limit of 20 a minute per network, and past it the user's
   console is refused too until the minute ends.
 
 ## Exit codes
@@ -37,9 +37,9 @@ The folder holds something a static site may not: a `functions/` folder, an `.ht
 such as `.php`, `.cgi`, `.py` or `.sh`, a `.user.ini` or `php.ini` file, or a name that ends in a space or a dot.
 Nothing was uploaded. `details.files` lists the files.
 
-- Do: report the files to your human. Remove them if the site does not need them.
+- Do: report the files to the user. Remove them if the site does not need them.
 - Do not: rename them to get past the check.
-- If the site needs server code, ask your human, and with their consent ask the owner:
+- If the site needs server code, ask the user, and with their consent ask the owner:
 
 ```sh
 kgp-site requests create --type other --site SITE --note "The contact form needs a server function" --json
@@ -52,7 +52,7 @@ See [Link and deploy](/link-and-deploy/) for the full static-only list.
 `not_signed_in` means no token is stored on this computer and `KGP_SITE_TOKEN` is not set. `token_invalid` means
 the token is malformed, revoked or expired. Tokens expire after 90 days.
 
-- Do: ask your human to sign in. They confirm the code in their own browser.
+- Do: ask the user to sign in. They confirm the code in their own browser.
 - Do not: read the keychain or `credentials.json`, or retry the command.
 
 ```sh
@@ -66,7 +66,7 @@ See [Sign in](/sign-in/).
 The account has no access to the site, or lacks a permission. `details.missing` names the permission, such as
 `deploy`, `publish`, `env` or `logs`.
 
-- Do: tell your human which permission is missing, and that the site's owner grants it in the console.
+- Do: tell the user which permission is missing, and that the site's owner grants it in the console.
 - Do not: retry, or try another command or site to get around it.
 
 ```sh
@@ -86,7 +86,7 @@ kgp-site link --site SITE --json
 
 The deploy would take the site past its disk quota. `details` has the numbers. Nothing was published.
 
-- Do: report the numbers to your human. The site's owner raises the quota or deletes releases.
+- Do: report the numbers to the user. The site's owner raises the quota or deletes releases.
 - Do not: delete files from the site to squeeze under the limit without asking.
 
 See [Limits](/limits/).
@@ -118,7 +118,7 @@ kgp-site deploy --json
 
 The release could not be made live. The previous release is still live, so the site did not break.
 
-- Do: report the `message` to your human. Check what is live with `kgp-site status --json`.
+- Do: report the `message` to the user. Check what is live with `kgp-site status --json`.
 - Do not: publish again in a loop.
 
 ## too_many_in_flight, rate_limited and locked
@@ -128,7 +128,7 @@ The host is busy. The CLI waits and retries by itself.
 - Do: if the command still fails, report the `message`.
 - Do not: loop the command.
 
-## Next step for your human
+## Next step for you
 
 If an error keeps coming back, send its `message` and exit code to the site's owner.
 

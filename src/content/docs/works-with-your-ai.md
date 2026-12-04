@@ -51,7 +51,7 @@ through `kgp-site mcp`, and the result must be a draft with its preview link and
 
 Results are added after each eval run.
 
-## Next step for your human
+## Next step for you
 
 Give your AI the prompt on the home page, or just the link https://docs.sitepage.app/llms.txt.
 

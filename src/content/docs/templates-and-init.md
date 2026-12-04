@@ -11,7 +11,7 @@ install packages or run scripts.
 
 | Template | What you get |
 |---|---|
-| `church` | A church site with a sermon archive built from reviewed sermon packages. See [Church template](/churches/church-template/). |
+| `church` | A church site with a sermon archive built from reviewed sermon packages. See [Church template](/templates/church/). |
 | `static-html` | Plain HTML and CSS, no build step. |
 | `astro` | A static content site built with Astro (Node 22.23.4 or later). |
 
@@ -30,11 +30,11 @@ kgp-site init my-site --template static-html --json
 
 - The folder (`my-site` here) must be new or empty. A `.git` folder is fine. Nothing is written otherwise.
 - `--template` is required. Use a name from `kgp-site init --list --json`.
-- `--site NAME` also links the new folder to a site you already have (sign-in needed). Pass it only for a site your
-  human named.
+- `--site NAME` also links the new folder to a site you already have (sign-in needed). Pass it only for a site the
+  user named.
 
 With `--json`, `init` prints `{dir, template, linked, site, next}`. `next` lists the steps to take, in order, such as
-going to the folder, installing and deploying a draft. Offer them to your human in that order.
+going to the folder, installing and deploying a draft. Offer them to the user in that order.
 
 ### Errors
 
@@ -65,7 +65,7 @@ kgp-site link --site NAME --json
 
 Then deploy a draft as in [Link and deploy](/link-and-deploy/).
 
-## Next step for your human
+## Next step for you
 
 Pick a template and a folder name, and tell your AI which site to link it to.
 

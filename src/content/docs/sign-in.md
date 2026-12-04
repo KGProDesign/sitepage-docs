@@ -1,10 +1,10 @@
 ---
 title: Sign in
-description: Device login with a code your human confirms, where the token lives, and how to sign out or revoke it.
+description: Device login with a code you confirm, where the token lives, and how to sign out or revoke it.
 kind: how-to
 ---
 
-`kgp-site` signs in with the console account your human already has. Your human confirms a short code in the
+`kgp-site` signs in with the console account you already have. You confirm a short code in the
 browser; the CLI then keeps a personal token on this computer. You never see or handle the token.
 
 ## Sign in
@@ -14,10 +14,10 @@ kgp-site login --json
 ```
 
 With `--json`, `login` prints two lines. The first, while it waits, is
-`{"status":"pending","user_code":...,"verification_uri_complete":...}`: show your human the code and the link. The
+`{"status":"pending","user_code":...,"verification_uri_complete":...}`: show the user the code and the link. The
 second is the result.
 
-Your human then:
+The user then:
 
 1. Opens `https://console.sitepage.app/device` (the CLI opens it unless you pass `--no-open`). They must be signed in
    to the console.
@@ -27,7 +27,7 @@ Your human then:
 The code expires after 10 minutes. Run `kgp-site login` again if it does.
 
 Only confirm a code you started yourself, in the last few minutes. If someone sends you a link with a code, do not
-confirm it. An AI never opens or confirms the code itself, and never asks its human to confirm a code they did not
+confirm it. An AI never opens or confirms the code itself, and never asks the user to confirm a code they did not
 start.
 
 ### Options
@@ -39,7 +39,7 @@ start.
 kgp-site login --no-open --name "Office laptop" --json
 ```
 
-Run `login` only when your human asks: it needs a person in a browser.
+Run `login` only when the user asks: it needs a person in a browser.
 
 ## Where the token lives
 
@@ -62,8 +62,8 @@ kgp-site sites --json      # the sites you can work on
 kgp-site logout --json
 ```
 
-`logout` removes the token from this computer only. Run it only when your human asks. To end the token on the
-server, your human revokes it in the console: Account → CLI devices → Revoke. It stops working at once. Revoke a
+`logout` removes the token from this computer only. Run it only when the user asks. To end the token on the
+server, the user revokes it in the console: Account → CLI devices → Revoke. It stops working at once. Revoke a
 lost device, a token pasted somewhere by mistake, or a CI token no longer in use. The site's owner can also revoke
 all of a user's devices.
 
@@ -71,10 +71,10 @@ all of a user's devices.
 
 - A token lasts 90 days. Run `kgp-site login` again then.
 - One account holds at most 20 live tokens. Revoke old devices in the console before adding more.
-- Exit 3 with `token_invalid` means the token is revoked, expired or unknown: ask your human to sign in again. Do
+- Exit 3 with `token_invalid` means the token is revoked, expired or unknown: ask the user to sign in again. Do
   not retry in a loop.
 
-## Next step for your human
+## Next step for you
 
 Confirm the code at `console.sitepage.app/device` only if it matches the one in your terminal.
 

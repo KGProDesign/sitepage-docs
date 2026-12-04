@@ -10,11 +10,11 @@ export const kinds = [
 ];
 
 export const groups = [
-  { kind: "start", label: "Start here", items: ["index", "start-here", "churches"] },
+  { kind: "start", label: "Start here", items: ["index", "start-here"] },
   {
     kind: "how-to",
     label: "Set up",
-    items: ["guides/sign-up", "sign-in", "templates-and-init", "churches/church-template"],
+    items: ["guides/sign-up", "sign-in", "templates-and-init", "templates/church"],
   },
   {
     kind: "how-to",
@@ -42,14 +42,15 @@ export const groups = [
   { kind: "explanation", label: "Explanations", items: ["faq", "showcase"] },
 ];
 
-// Church hub pages (start, prompts, sermon package format, sermon pipeline) live on churchai.sitepage.app.
-// Link them from churches/index.md only; never add them here (charter C11).
+// Church topics (start, prompts, sermon package format, sermon pipeline, church site guidance) live on
+// churchai.sitepage.app (charter C11, PRP-CHURCH-06). Docs links the church hub from the home page, the church
+// template page and llms.txt "Related hubs" only; never add church hub pages here.
 
 /** Pages listed under "## Optional" in llms.txt instead of their group. */
 export const optional = ["faq", "showcase", "legal"];
 
 /** Short sidebar labels where the page title is long. */
-export const labels = { churches: "For churches" };
+export const labels = {};
 
 /** Starlight sidebar: one top-level group per kind; How-to guides nests its task groups. */
 export const sidebar = kinds

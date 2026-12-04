@@ -24,7 +24,7 @@ kgp-site requests create --type domain_primary --site my-site --domain example.c
 kgp-site requests create --type domain_remove --site my-site --domain old.example.com --json
 ```
 
-The result has `request`. Report its id to your human. A request is not instant: the owner approves it.
+The result has `request`. Report its id to the user. A request is not instant: the owner approves it.
 
 ## Track the request
 
@@ -38,15 +38,15 @@ loop.
 ## Rules for AI tools
 
 - Never change DNS yourself.
-- Create a domain request only when your human asks for that domain.
+- Create a domain request only when the user asks for that domain.
 - Ask for a new site, a certificate or anything else with `--type other` and a `--note`.
 
-## What your human approves
+## What you approve
 
 - Which domain to ask for, and whether it becomes the primary address.
-- Any DNS change the owner asks them to make at their domain registrar.
+- Any DNS change the owner asks you to make at your domain registrar.
 
-## Next step for your human
+## Next step for you
 
 Tell your AI the exact domain you want, and watch for the owner's reply about it.
 

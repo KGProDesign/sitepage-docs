@@ -4,8 +4,8 @@ description: Install kgp-site, sign in, start or link a site and deploy your fir
 kind: start
 ---
 
-From zero to a draft release in three commands. Your AI can run every step; your human confirms the sign-in code
-in the browser and decides when the draft goes live.
+From zero to a draft release in three commands. Your AI can run every step; you confirm the sign-in code
+in the browser and decide when the draft goes live.
 
 ## Install
 
@@ -26,10 +26,10 @@ Self-serve sign-up for one free `*.sitepage.app` site is opening; until then, as
 
 ### Sign up and create your site
 
-1. **Sign up** (your human, in a browser): open `https://console.sitepage.app/sign-up`, tick the box for the Terms,
-   Privacy policy and Acceptable Use Policy, and continue with Google. An AI tool never signs up for its human.
+1. **Sign up** (you, in a browser): open `https://console.sitepage.app/sign-up`, tick the box for the Terms,
+   Privacy policy and Acceptable Use Policy, and continue with Google. An AI tool never signs up for you.
    [Sign up](/guides/sign-up/) walks through it.
-2. **Sign in** from this computer. Your human confirms the code in the browser:
+2. **Sign in** from this computer. You confirm the code in the browser:
 
    ```sh
    kgp-site login --json
@@ -61,21 +61,16 @@ Self-serve sign-up for one free `*.sitepage.app` site is opening; until then, as
 The site's owner creates your site and invites you to the console at `console.sitepage.app`, with permissions such
 as `deploy` and `publish` on that site. Then:
 
-1. **Sign in** once on this computer. Your human confirms the code in the browser
+1. **Sign in** once on this computer. You confirm the code in the browser
    ([Sign in](/sign-in/)).
 
    ```sh
    kgp-site login --json
    ```
 
-2. **Start a new site from a template, or link a folder you already have.** For a church, start with the church
-   template ([For churches](/churches/)):
-
-   ```sh
-   kgp-site init my-church --template church --json
-   ```
-
-   Other templates are `static-html` (plain HTML and CSS, no build step) and `astro` (a static content site):
+2. **Start a new site from a template, or link a folder you already have.** The templates are `static-html`
+   (plain HTML and CSS, no build step), `astro` (a static content site) and `church`
+   ([Church template](/templates/church/)):
 
    ```sh
    kgp-site init my-site --template static-html --json
@@ -96,7 +91,7 @@ as `deploy` and `publish` on that site. Then:
    kgp-site deploy --json
    ```
 
-   Report the release id and URL to your human. Publish only when they ask:
+   Report the release id and URL to the user. Publish only when they ask:
    `kgp-site releases publish RELEASE_ID --json` ([Releases and rollback](/releases-and-rollback/)).
 <!-- /route -->
 
@@ -106,7 +101,7 @@ Decide by the exit code first: 3 means sign-in or permission, 2 with `static_onl
 static site cannot have, 7 with `no_site_line` means the folder is not linked yet. [Troubleshooting](/troubleshooting/)
 lists every code.
 
-## Next step for your human
+## Next step for you
 
 Run the sign-in, then confirm the code you see in your terminal at `console.sitepage.app/device`.
 

@@ -22,25 +22,25 @@ The result has `siteId`, `siteUrl`, `liveRelease`, `previousRelease`, `lastPubli
 kgp-site releases list --limit 10 --json
 ```
 
-The result has `siteId` and `releases`. Use it to find a release id, or to show your human what was deployed and
+The result has `siteId` and `releases`. Use it to find a release id, or to show the user what was deployed and
 when.
 
-## Publish a draft, when your human asks
+## Publish a draft, when the user asks
 
 ```sh
 kgp-site releases publish RELEASE_ID --json
 ```
 
-Run this only when your human asks. The result has `liveRelease` (now the one you published) and `previousRelease`.
+Run this only when the user asks. The result has `liveRelease` (now the one you published) and `previousRelease`.
 A publish that fails is exit 6, and the previous release is still live: report the message.
 
-## Roll back, when your human asks
+## Roll back, when the user asks
 
 ```sh
 kgp-site releases rollback --json
 ```
 
-This publishes the previous release again. Run it only when your human asks. Environment variables are not part of
+This publishes the previous release again. Run it only when the user asks. Environment variables are not part of
 a release, so a rollback keeps today's values.
 
 ## How long releases are kept
@@ -48,11 +48,11 @@ a release, so a rollback keeps today's values.
 The host keeps the newest 5 releases plus the live, previous and pinned ones, and deletes older releases. A release
 that is gone can no longer be published: deploy again.
 
-## What your human approves
+## What you approve
 
 - Every publish and every rollback. A draft never goes live by itself.
 
-## Next step for your human
+## Next step for you
 
 Tell your AI which release to make live, or ask it to roll back if the live site is wrong.
 

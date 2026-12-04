@@ -2,8 +2,14 @@
 
 Source of https://docs.sitepage.app, the SitePage hosting and developer docs. It is an
 [Astro Starlight](https://starlight.astro.build/) site, written for the reader's AI tool first: every page has a
-Markdown twin at `/PATH.md`, `/llms.txt` lists them by kind and task, and every page ends with a "Next step for your
-human" and a "Next command".
+Markdown twin at `/PATH.md`, `/llms.txt` lists them by kind and task, and every page ends with a "Next step for
+you" and a "Next command".
+
+## This repository is a mirror
+
+The SitePage docs are built and edited in the KG ProDesign monorepo; https://github.com/KGProDesign/sitepage-docs is
+a published, read-only copy. Issues are welcome here. If we accept a pull request, we apply the same change in the
+monorepo, and the next sync overwrites this repository, so your change arrives with the next release.
 
 ## Build
 
@@ -65,15 +71,9 @@ If `.md` comes back as `text/markdown` or `text/plain`, record it above and chan
 
 ## Deploy
 
-The docs deploy to SitePage like any customer site: `kgp-site` signed in as a client account with `deploy` and
-`publish` on `docs` (owners cannot hold CLI tokens). The build command in `kgp.toml` runs `build:checked`, so a
-failed check stops the deploy before upload (exit 4). Use Node 24.
-
-```sh
-cd sites/docs
-npx @kgprodesign/site-cli@1 deploy --json --message "docs 1.0.0"   # a draft; note the release id
-npx @kgprodesign/site-cli@1 releases publish RELEASE_ID --json     # only when the site's owner says publish
-```
+The site's owner deploys the docs with the platform's owner tools (since 2026-12-04; the launch releases on
+2026-12-01 went out through `kgp-site` as a test client account, which proved the customer path). The build command
+in `kgp.toml` runs `build:checked`, so a failed check stops the deploy before upload. Use Node 24.
 
 Before each deploy, check `selfServe` in `src/site.config.mjs`: `true` only when `sites create` is in
 `eval/commands.json` and the self-serve sign-up page answers 200. Today it is `false`.
@@ -109,10 +109,20 @@ are not open. Live checks on 2026-12-01:
 | `docs.sitepage.app` links in `llms.txt` | 32 checked, all 200 |
 | `churchai.sitepage.app/llms.txt`, `studytheword.app/` | 404 (the church hub went live right after), 200 |
 
+Redeployed 2026-12-04 by the owner after the hub separation (PRP-CHURCH-06): release
+`01M91186E5J1QK9EQGQ2P83W84`, live. `/churches/` and `/churches.md` answer 301 to
+`https://churchai.sitepage.app/start/`, `/churches/church-template/` answers 301 to `/templates/church/`, the new
+page and its `.md` twin answer 200, and `llms.txt` lists no `/churches` path.
+
+Redeployed 2026-12-01 after the hosting-hint cleanup: release `01M8S7B6CT8NBVRCFEKTHHR543` (draft, preview, then
+publish). The same checks pass: 32 of 32 `llms.txt` links answer 200, the migration guide for the old host 200, and
+`churchai.sitepage.app/llms.txt` now 200.
+
 ## Public repository
 
 This folder is published as https://github.com/KGProDesign/sitepage-docs with the monorepo's sync script, which
-copies only git-tracked files, adds `LICENSE` (MIT) and the DCO workflow, and runs the leak check:
+copies only git-tracked files, adds `LICENSE` (MIT) and the DCO workflow, and runs the leak check. How the mirror
+takes issues and pull requests: [This repository is a mirror](#this-repository-is-a-mirror).
 
 ```sh
 node scripts/public-sync.mjs sitepage-docs --out "$(mktemp -d)/x"   # check only

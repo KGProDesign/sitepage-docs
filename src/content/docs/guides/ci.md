@@ -9,7 +9,7 @@ default branch. CI uses a deploy token: a key for one site that can only deploy 
 
 ## Create a deploy token
 
-Your human does this in the console, because only a person can create tokens:
+You do this in the console, because only a person can create tokens:
 
 1. Open the site, then the **Deploy tokens** tab.
 2. Give the token a label (for example the repository name), choose a lifetime of 30, 90 or 365 days, and tick
@@ -113,7 +113,7 @@ Add `--prod` only on the branch that should go live. The CLI marks the release a
 - You can hold 3 unpublished drafts. Past that, drafts older than an hour are removed to make room, and if none is
   that old the deploy is refused with `too_many_pending`. Close or merge old pull requests, or publish.
 
-## Next step for your human
+## Next step for you
 
 Create the deploy token in the console and save it as the SITEPAGE_TOKEN secret.
 

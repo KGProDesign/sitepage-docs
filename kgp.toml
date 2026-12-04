@@ -16,3 +16,25 @@ publish = "dist"
 "Referrer-Policy" = "strict-origin-when-cross-origin"
 "Permissions-Policy" = "geolocation=(), microphone=(), camera=()"
 "Content-Security-Policy" = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+
+# Church pages moved off the docs hub (PRP-CHURCH-06 D2): church topics live on the church hub, and the church
+# template reference moved to /templates/church/. A moved page keeps its redirect.
+[[redirects]]
+from = "/churches/"
+to = "https://churchai.sitepage.app/start/"
+status = 301
+
+[[redirects]]
+from = "/churches.md"
+to = "https://churchai.sitepage.app/start/"
+status = 301
+
+[[redirects]]
+from = "/churches/church-template/"
+to = "/templates/church/"
+status = 301
+
+[[redirects]]
+from = "/churches/church-template.md"
+to = "/templates/church.md"
+status = 301

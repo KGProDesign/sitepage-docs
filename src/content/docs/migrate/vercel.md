@@ -35,7 +35,7 @@ The rules for each file are on [Redirects and headers](/redirects-and-headers/).
 3. Link the folder to your site, with `--publish DIR` naming the output folder.
 4. Add your build command under `[build]` in `kgp.toml`.
 5. Deploy a draft and check the release id and URL in the result.
-6. When your human asks, publish the draft. Then ask the owner to move the old domain.
+6. When the user asks, publish the draft. Then ask the owner to move the old domain.
 
 ## Commands
 
@@ -43,13 +43,13 @@ The rules for each file are on [Redirects and headers](/redirects-and-headers/).
 kgp-site login --json
 kgp-site link --site NAME --json
 kgp-site deploy --json
-# only when your human asks to go live:
+# only when the user asks to go live:
 kgp-site releases publish RELEASE_ID --json
 # then ask the owner to move the old domain:
 kgp-site requests create --type domain_add --site NAME --domain example.com --json
 ```
 
-## Next step for your human
+## Next step for you
 
 Check that every old rewrite and redirect has a line in `_redirects`, then approve the draft.
 

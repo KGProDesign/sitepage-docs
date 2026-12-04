@@ -1,10 +1,10 @@
 ---
 title: Link and deploy
-description: Link a folder to your site, deploy a draft release, and publish it when your human asks.
+description: Link a folder to your site, deploy a draft release, and publish it when the user asks.
 kind: how-to
 ---
 
-Link the folder once, then deploy. A deploy makes a draft release; the live site changes only when your human asks
+Link the folder once, then deploy. A deploy makes a draft release; the live site changes only when the user asks
 you to publish.
 
 ## Link the folder to a site
@@ -34,22 +34,22 @@ kgp-site deploy --json
 - If `kgp.toml` has a build command, `deploy` runs it first. A failed build is exit 4, and nothing is uploaded.
 - `--no-build` skips the build. `--dir DIR` deploys another folder. `--message TEXT` labels the release.
 - The result has `release` (the release id), `url`, `published` (false for a draft), `state`, `files`, `uploaded`,
-  `skipped` and `bytes_uploaded`. Report the release id and the URL to your human.
+  `skipped` and `bytes_uploaded`. Report the release id and the URL to the user.
 - An upload that fails is exit 5. Run the same deploy again: it resumes and uploads only what is missing.
 
 ```sh
 kgp-site deploy --no-build --dir public --message "Spring update" --json
 ```
 
-## Publish, when your human asks
+## Publish, when the user asks
 
-Publish only when your human asks. Use the release id from the draft:
+Publish only when the user asks. Use the release id from the draft:
 
 ```sh
 kgp-site releases publish RELEASE_ID --json
 ```
 
-When your human asks for production directly, `kgp-site deploy --prod --json` builds, uploads and publishes in one
+When the user asks for production directly, `kgp-site deploy --prod --json` builds, uploads and publishes in one
 step. See [Releases and rollback](/releases-and-rollback/) for the release list and rollback.
 
 ## Permissions
@@ -60,7 +60,7 @@ step. See [Releases and rollback](/releases-and-rollback/) for the release list 
 | `deploy --prod`, or publish a draft | `publish` |
 
 The site's owner sets permissions in the console. A missing permission is exit 3 `forbidden`, and
-`details.missing` names it. Tell your human to ask the site's owner for it. Do not retry and do not try another
+`details.missing` names it. Tell the user to ask the site's owner for it. Do not retry and do not try another
 command to get around it.
 
 ## Static files only
@@ -74,8 +74,8 @@ uploading anything when the folder has:
   or `php.ini` file;
 - a file or folder name that ends in a space or a dot.
 
-That is exit 2 `static_only`, and `details.files` lists the files. Report them to your human. Do not rename them to
-get past the check. If the site needs server code, tell your human, and with their consent ask the owner:
+That is exit 2 `static_only`, and `details.files` lists the files. Report them to the user. Do not rename them to
+get past the check. If the site needs server code, tell the user, and with their consent ask the owner:
 
 ```sh
 kgp-site requests create --type other --site my-site --note "The contact form needs a server function" --json
@@ -84,13 +84,13 @@ kgp-site requests create --type other --site my-site --note "The contact form ne
 Redirects and headers come from `_redirects`, `_headers` and `kgp.toml`: see
 [Redirects and headers](/redirects-and-headers/).
 
-## What your human approves
+## What you approve
 
 - Which site the folder is linked to.
 - Publishing a draft, or deploying straight to production.
 - Any request to the owner for server code.
 
-## Next step for your human
+## Next step for you
 
 Open the draft's URL from the deploy result, check the site, and say "publish" when it looks right.
 

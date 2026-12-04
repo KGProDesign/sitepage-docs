@@ -19,14 +19,14 @@ kgp-site logs --tail 50 --json
 ## Permission
 
 Reading logs needs the `logs` permission. Without it, the command exits 3 `forbidden` with `details.missing`. Tell
-your human to ask the site's owner.
+the user to ask the site's owner.
 
-## What your human approves
+## What you approve
 
 - Nothing to approve: reading logs changes nothing. Do not paste log lines that could hold personal data into a
   public place.
 
-## Next step for your human
+## Next step for you
 
 If the logs show an error you cannot explain, send the lines to the site's owner.
 

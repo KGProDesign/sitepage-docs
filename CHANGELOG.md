@@ -4,6 +4,12 @@ All notable changes to the SitePage docs (https://docs.sitepage.app) are listed 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Page slugs are stable: the CLI links to them.
 
+## [Unreleased] - 2026-12-04
+
+### Changed
+
+- Pages speak to the person: "Next step for you"; no "your human" (checked at build).
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

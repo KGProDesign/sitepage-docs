@@ -37,7 +37,7 @@ changes.
    output folder when the file is new.
 4. Add your build command under `[build]` in `kgp.toml`, for example `command = "npm run build"`.
 5. Deploy a draft and check the release id and URL in the result.
-6. When your human asks, publish the draft. Then ask the owner to move the old domain.
+6. When the user asks, publish the draft. Then ask the owner to move the old domain.
 
 ## Commands
 
@@ -45,13 +45,13 @@ changes.
 kgp-site login --json
 kgp-site link --site NAME --json
 kgp-site deploy --json
-# only when your human asks to go live:
+# only when the user asks to go live:
 kgp-site releases publish RELEASE_ID --json
 # then ask the owner to move the old domain:
 kgp-site requests create --type domain_add --site NAME --domain example.com --json
 ```
 
-## Next step for your human
+## Next step for you
 
 Review the draft's release id and approve the publish, then decide when to move the domain.
 

@@ -32,12 +32,11 @@ below:
   is cleared. Check your email.
 - **Account cap.** SitePage has a limited number of free accounts for now. When they are full, the sign-up page says
   so. You can still read the [guides](/start-here/), use the [templates](/templates-and-init/) and the CLI without an
-  account, and churches can start at the [church hub](https://churchai.sitepage.app/start/). Updates about new
-  accounts are optional, from the link on the sign-up page.
+  account. Updates about new accounts are optional, from the link on the sign-up page.
 
 ### Refusals on the free plan
 
-All of these are exit 7 (configuration, quota or plan). Report the message and hint to your human; do not retry.
+All of these are exit 7 (configuration, quota or plan). Report the message and hint to the user; do not retry.
 
 | Code | Meaning |
 |---|---|
@@ -87,7 +86,7 @@ At most 500 redirects and 100 header blocks per deploy, and header values of at 
 | Token lifetime | 90 days, then sign in again |
 | Live tokens per user | 20 |
 
-A token that is revoked or expired is exit 3 `token_invalid`: your human runs `kgp-site login` again.
+A token that is revoked or expired is exit 3 `token_invalid`: the user runs `kgp-site login` again.
 
 ## Busy host
 
@@ -96,10 +95,10 @@ still fails, report the message. Do not loop the command.
 
 ## Refusals count
 
-Every refusal (exit 3) counts toward a limit of 20 a minute per network. Past it, the CLI and your human's console
+Every refusal (exit 3) counts toward a limit of 20 a minute per network. Past it, the CLI and the user's console
 are both refused until the minute ends. Do not probe commands or sites you were refused.
 
-## Next step for your human
+## Next step for you
 
 If a limit blocks your site, ask the site's owner about it and send them the error's `details`.
 

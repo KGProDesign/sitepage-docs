@@ -179,7 +179,7 @@ args = ["-y", "@kgprodesign/site-cli@1", "mcp"]
 
 Checked 2026-11-30 against https://learn.chatgpt.com/docs/extend/mcp?surface=cli.
 
-## Next step for your human
+## Next step for you
 
 Pick the assistant you already use and follow its section.
 

@@ -48,7 +48,7 @@ Ask your AI tool to check your sign-in. It should run `kgp-site whoami --json` a
 permissions. Then ask it to deploy a draft: it reports the release id and the preview link and waits for you
 before it publishes.
 
-## Next step for your human
+## Next step for you
 
 Install the plugin for the AI tool you use.
 

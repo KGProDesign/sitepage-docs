@@ -21,17 +21,17 @@ export const DOCS = fileURLToPath(new URL("..", import.meta.url));
 export const ORIGIN = SITE;
 
 export const SUMMARY =
-  "Static site hosting at NAME.sitepage.app, run with the kgp-site CLI, built so an AI tool can deploy for its human.";
+  "Static site hosting at NAME.sitepage.app, run with the kgp-site CLI, built so an AI tool can deploy for the person it works for.";
 
 /** The five-line block under the summary (D6 item 3). The new-site line follows the selfServe flag (D17). */
 export function details(self = selfServe) {
   return [
     "SitePage by KG ProDesign hosts static files only: HTML, CSS, JavaScript, images, fonts. No server code.",
-    "Your human signs in once in a browser (`kgp-site login`); you never see or handle the token.",
+    "The user signs in once in a browser (`kgp-site login`); you never see or handle the token.",
     `Always pass \`--json\` and decide by the exit code. Rules: ${ORIGIN}/reference/ai-rules.md`,
-    "Deploy a draft first (`kgp-site deploy --json`); publish only when your human asks.",
+    "Deploy a draft first (`kgp-site deploy --json`); publish only when the user asks.",
     self
-      ? "`kgp-site sites create` makes your one free site (100 MB, no custom domain). Sign-up itself is a browser step for your human."
+      ? "`kgp-site sites create` makes your one free site (100 MB, no custom domain). Sign-up itself is a browser step for the user."
       : "Custom domains and new sites are requests the owner approves (`kgp-site requests create`).",
   ];
 }

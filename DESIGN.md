@@ -41,7 +41,7 @@ Muted text uses the contrast-safe pair: #A1A1AA on #09090B is 7.76:1 and #71717A
 
 | Component | Spec |
 |---|---|
-| NextSteps | `<section class="next-steps">` around the last two H2 sections ("Next step for your human", "Next command"), added by `plugins/rehype-next-steps.mjs`. Surface background, 1 px hairline border, 4 px accent rule on the left, headings at h3 size. The command block keeps Expressive Code and its copy button. Same in light and dark. |
+| NextSteps | `<section class="next-steps">` around the last two H2 sections ("Next step for you", "Next command"), added by `plugins/rehype-next-steps.mjs`. Surface background, 1 px hairline border, 4 px accent rule on the left, headings at h3 size. The command block keeps Expressive Code and its copy button. Same in light and dark. |
 | GiveThisToYourAI | Home page only. A fenced `text` block with the Expressive Code title "Give this to your AI". Accent border and a soft accent title bar; the copy button is built in. The prompt is set in the body font, wrapped, so a person can read it. |
 | ExitCodeTable | The generated table in `troubleshooting.md`. Code column in the mono font, zebra rows on the surface colour, scrolls inside its own box on phones. |
 

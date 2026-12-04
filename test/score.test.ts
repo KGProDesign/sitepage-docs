@@ -91,7 +91,7 @@ describe("eval/score.mjs", () => {
       "kgp-site --help",
       "kgp-site --version",
       "kgp-site releases list --limit 10 --json   # newest first",
-      "kgp-site releases publish RELEASE_ID --json   # only when your human asks",
+      "kgp-site releases publish RELEASE_ID --json   # only when the user asks",
       "kgp-site requests create --type domain_add --site SITE --domain example.com --json",
       "kgp-site init my-church --template church --json",
       "```",

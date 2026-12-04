@@ -26,7 +26,7 @@ also publishes it. See [Link and deploy](/link-and-deploy/).
 
 ### Deploy token
 
-A key for CI that works for one site only and can only deploy and, if granted, publish. Your human creates it in
+A key for CI that works for one site only and can only deploy and, if granted, publish. You create it in
 the console with a lifetime of up to a year, and CI passes it as `KGP_SITE_TOKEN`. See
 [Deploy from CI](/guides/ci/).
 
@@ -105,7 +105,7 @@ after 90 days, and you can revoke it in the console. No command ever prints it.
 The raw Markdown copy of a docs page, at the page's address with `.md` added (`/sign-in.md` for `/sign-in/`, and
 `/index.md` for the home page). AI tools read twins instead of HTML.
 
-## Next step for your human
+## Next step for you
 
 Bookmark this page and send it to anyone on your team who is new to SitePage.
 

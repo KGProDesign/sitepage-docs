@@ -96,12 +96,12 @@ For each request, the first match wins:
 Files under `/assets/` are cached for a year, so give them content-hashed names. Everything else is checked again on
 every request.
 
-## What your human approves
+## What you approve
 
 - Redirects that move or remove pages people may have bookmarked.
 - Header changes, especially `Content-Security-Policy`, which can break scripts or fonts.
 
-## Next step for your human
+## Next step for you
 
 Check the redirects and headers in the draft before you ask for it to be published.
 

@@ -40,7 +40,7 @@ The result has `site`, `name` and `removed`.
 ## Permission
 
 Listing, setting and unsetting need the `env` permission. Without it, the command exits 3 `forbidden` with
-`details.missing`. Tell your human to ask the site's owner.
+`details.missing`. Tell the user to ask the site's owner.
 
 ## Where the values are used
 
@@ -49,12 +49,12 @@ gets your local shell environment, not the values stored on the host. If the bui
 own shell for that build. Ask the site's owner what the stored values are used for on your site before you rely on
 them.
 
-## What your human approves
+## What you approve
 
-- Which values to store, and where the value file comes from. Your human can type a value at the hidden prompt
-  instead of giving it to you.
+- Which values to store, and where the value file comes from. You can type a value at the hidden prompt
+  instead of giving it to your AI.
 
-## Next step for your human
+## Next step for you
 
 Put the value in a file only you can read, or be ready to type it at the hidden prompt.
 

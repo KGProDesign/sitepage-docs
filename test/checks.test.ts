@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { checkDist } from "../scripts/check-dist.mjs";
 import { checkSource } from "../scripts/check-source.mjs";
 
-const NEXT = "## Next step for your human\n\nApprove it.\n\n## Next command\n\n```sh\nkgp-site deploy --json\n```\n";
+const NEXT = "## Next step for you\n\nApprove it.\n\n## Next command\n\n```sh\nkgp-site deploy --json\n```\n";
 const page = (body, fm = "kind: how-to\n") => `---\ntitle: A page\ndescription: About it\n${fm}---\n\n${body}`;
 const kinds = [{ id: "start" }, { id: "how-to" }, { id: "reference" }, { id: "explanation" }];
 
@@ -30,8 +30,22 @@ describe("check-source", () => {
     expect(source({ "a.md": page("Text.\n") }).join()).toContain("last two H2 headings");
   });
   it("NextSteps in the wrong order fails", () => {
-    const swapped = "## Next command\n\n```sh\nkgp-site deploy\n```\n\n## Next step for your human\n\nOk.\n";
+    const swapped = "## Next command\n\n```sh\nkgp-site deploy\n```\n\n## Next step for you\n\nOk.\n";
     expect(source({ "a.md": page(swapped) }).join()).toContain("last two H2 headings");
+  });
+  it("the old heading \"Next step for your human\" fails", () => {
+    const old = NEXT.replace("## Next step for you", "## Next step for your human");
+    expect(source({ "a.md": page(old) }).join()).toContain("last two H2 headings");
+  });
+  it("a page that says \"your human\" fails", () => {
+    expect(source({ "a.md": page(`Report the id to your human.\n\n${NEXT}`) }).join()).toContain('says "your human"');
+  });
+  it("\"your human\" in the description fails", () => {
+    const text = `---\ntitle: T\ndescription: Publish when your human asks\nkind: how-to\n---\n\n${NEXT}`;
+    expect(source({ "a.md": text }).join()).toContain('says "your human"');
+  });
+  it("a page that says \"the user\" passes", () => {
+    expect(source({ "a.md": page(`Report the id to the user.\n\n${NEXT}`) })).toEqual([]);
   });
   it("a command block without kgp-site fails", () => {
     expect(source({ "a.md": page(NEXT.replace("kgp-site deploy --json", "npm run deploy")) }).join()).toContain(
@@ -47,6 +61,28 @@ describe("check-source", () => {
   it("a description over 120 characters fails", () => {
     const long = `---\ntitle: T\ndescription: ${"x".repeat(121)}\nkind: how-to\n---\n\n${NEXT}`;
     expect(source({ "a.md": long }).join()).toContain("longer than 120");
+  });
+  it("a general page that names a sermon fails", () => {
+    expect(source({ "a.md": page(`Post last week's sermon.\n\n${NEXT}`) }).join()).toContain('church word "sermon"');
+  });
+  it("a church word in the description fails", () => {
+    const fm = "kind: how-to\n";
+    const text = `---\ntitle: T\ndescription: For pastors\n${fm}---\n\n${NEXT}`;
+    expect(source({ "a.md": text }).join()).toContain('church word "pastors"');
+  });
+  it("a church word inside a code block passes", () => {
+    expect(source({ "a.md": page(`Text.\n\n\`\`\`text\nSummarise the sermon.\n\`\`\`\n\n${NEXT}`) })).toEqual([]);
+  });
+  it("each allow-listed page may use church words", () => {
+    const hubLinks = "[hub](https://churchai.sitepage.app/) and [STW](https://studytheword.app)";
+    for (const slug of ["templates/church", "templates-and-init", "reference/cli", "showcase"]) {
+      expect(source({ [`${slug}.md`]: page(`Sermons and prayer requests. ${hubLinks}\n\n${NEXT}`) })).toEqual([]);
+    }
+  });
+  it("the church template page must link the church hub and Study The Word", () => {
+    const problems = source({ "templates/church.md": page(`Text.\n\n${NEXT}`) });
+    expect(problems).toContain("templates/church: must link https://churchai.sitepage.app/");
+    expect(problems).toContain("templates/church: must link https://studytheword.app");
   });
 });
 

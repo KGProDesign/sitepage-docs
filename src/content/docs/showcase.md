@@ -18,7 +18,7 @@ No sites are listed yet.
 Suggest your site in [Show and tell](https://github.com/orgs/KGProDesign/discussions) in the SitePage
 Discussions on GitHub. Say who owns the site and that they agree to the listing.
 
-## Next step for your human
+## Next step for you
 
 Deploy your site first; once it is live and you are happy with it, suggest it in the Discussions.
 

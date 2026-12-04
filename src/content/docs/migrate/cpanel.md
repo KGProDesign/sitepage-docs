@@ -33,7 +33,7 @@ This guide is for a site that lives with another web host today, in a cPanel acc
 4. Link the folder to your site with `--publish DIR` naming the folder that holds the files (use `.` when it is
    the folder itself).
 5. Deploy a draft with `--no-build` (there is no build step) and check the release id and URL in the result.
-6. When your human asks, publish the draft. Then ask the owner to move the old domain.
+6. When the user asks, publish the draft. Then ask the owner to move the old domain.
 
 ## Commands
 
@@ -41,13 +41,13 @@ This guide is for a site that lives with another web host today, in a cPanel acc
 kgp-site login --json
 kgp-site link --site NAME --json
 kgp-site deploy --json
-# only when your human asks to go live:
+# only when the user asks to go live:
 kgp-site releases publish RELEASE_ID --json
 # then ask the owner to move the old domain:
 kgp-site requests create --type domain_add --site NAME --domain example.com --json
 ```
 
-## Next step for your human
+## Next step for you
 
 Make sure the old host keeps the site up until the domain request is done.
 

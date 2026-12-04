@@ -62,7 +62,7 @@ function page(slug, source) {
     "",
     body,
     "",
-    "## Next step for your human",
+    "## Next step for you",
     "",
     n.human,
     "",

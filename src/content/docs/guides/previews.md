@@ -4,7 +4,7 @@ description: Every draft gets its own preview address. Send it to your client, t
 kind: how-to
 ---
 
-Every draft release gets a preview address of its own, so your human can see the draft before it goes live. The
+Every draft release gets a preview address of its own, so you can see the draft before it goes live. The
 live site does not change until someone publishes.
 
 ## Get a preview link
@@ -16,7 +16,7 @@ kgp-site deploy --json
 The result has `preview_url` beside `url`:
 
 - `preview_url` is the draft's own address, `https://SITE--RELEASE.sitepage.app/`, with the release id in lower
-  case. Report it to your human.
+  case. Report it to the user.
 - `url` is the live site. A draft does not change it.
 
 `kgp-site releases list --json` shows `preview_url` for each release that still has one. A published release has
@@ -26,7 +26,7 @@ none: its address is the live site.
 
 A preview address carries a long random part, and every preview response sends `X-Robots-Tag: noindex`, so search
 engines leave it out. But anyone who has the link can open it. Do not put anything in a draft that the public must
-not see, and never tell your human a preview is private.
+not see, and never tell the user a preview is private.
 
 ## What a preview serves
 
@@ -57,7 +57,7 @@ Someone with the `publish` permission can pin a release in the console to keep i
 The [GitHub Action](/guides/ci/) deploys a draft for each pull request and keeps one comment on it with the
 preview link.
 
-## Next step for your human
+## Next step for you
 
 Send the preview link to your client. Publish only when they approve.
 

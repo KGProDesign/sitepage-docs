@@ -48,7 +48,7 @@ puts the previous release back (it needs `publish`). See [Releases and rollback]
 Yes, with any assistant that can read a web page or run a terminal command. See
 [Works with your AI](/works-with-your-ai/).
 
-## Next step for your human
+## Next step for you
 
 If your question is not here, ask it in the SitePage Discussions on GitHub.
 

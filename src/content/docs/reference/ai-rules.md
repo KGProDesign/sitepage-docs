@@ -94,7 +94,7 @@ kgp-site deploy --json                    # build + upload; a draft, not live
 kgp-site releases publish RELEASE_ID --json   # only when asked
 ```
 
-## Next step for your human
+## Next step for you
 
 Give your AI this page's address and ask it to follow these rules exactly.
 
