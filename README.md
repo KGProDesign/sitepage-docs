@@ -109,6 +109,10 @@ are not open. Live checks on 2026-12-01:
 | `docs.sitepage.app` links in `llms.txt` | 32 checked, all 200 |
 | `churchai.sitepage.app/llms.txt`, `studytheword.app/` | 404 (the church hub went live right after), 200 |
 
+Redeployed 2026-12-04 for PRP-CHURCH-07 (the docs speak to the person): release `01M91MKXWD78TW0XWW6WXNV70G`,
+live. `llms.txt` has no "your human", the home page ends with "Next step for you", and the public mirror was synced
+(commit `0d80a9b`) with its mirror notice.
+
 Redeployed 2026-12-04 by the owner after the hub separation (PRP-CHURCH-06): release
 `01M91186E5J1QK9EQGQ2P83W84`, live. `/churches/` and `/churches.md` answer 301 to
 `https://churchai.sitepage.app/start/`, `/churches/church-template/` answers 301 to `/templates/church/`, the new
